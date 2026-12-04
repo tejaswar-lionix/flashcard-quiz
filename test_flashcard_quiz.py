@@ -12,6 +12,8 @@ from quiz import (
     import_csv,
     load_deck,
     retry_queue,
+    reverse_check,
+    run_reverse_round,
     run_round,
     save_deck,
     score,
@@ -135,6 +137,24 @@ class RoundTests(unittest.TestCase):
         cards = add_card([], "2+2", "4")
         with self.assertRaises(ValueError):
             run_round(cards, [])
+
+
+class ReverseRoundTests(unittest.TestCase):
+    def test_reverse_check_ignores_case_and_whitespace(self):
+        cards = add_card([], "capital of France?", "Paris")
+        self.assertTrue(reverse_check(cards, 0, "  CAPITAL OF FRANCE? "))
+
+    def test_reverse_round_reports_mixed_results(self):
+        cards = add_card(add_card([], "2+2", "4"), "3+3", "6")
+        result = run_reverse_round(cards, ["2+2", "wrong"])
+        self.assertEqual(result["correct"], 1)
+        self.assertEqual(result["total"], 2)
+        self.assertEqual(result["missed"], [cards[1]])
+
+    def test_reverse_round_requires_matching_answer_count(self):
+        cards = add_card([], "2+2", "4")
+        with self.assertRaises(ValueError):
+            run_reverse_round(cards, [])
 
 
 class ShuffleTests(unittest.TestCase):
