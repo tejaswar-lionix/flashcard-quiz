@@ -70,6 +70,11 @@ def check(cards, index, answer):
     return answer.strip().lower() == expected
 
 
+def reverse_check(cards, index, answer):
+    expected = cards[index]["front"].strip().lower()
+    return answer.strip().lower() == expected
+
+
 def score(cards, answers):
     if len(cards) != len(answers):
         raise ValueError("one answer per card is required")
@@ -83,6 +88,17 @@ def run_round(cards, answers):
         card
         for index, card in enumerate(cards)
         if not check(cards, index, answers[index])
+    ]
+    return {"correct": len(cards) - len(missed), "total": len(cards), "missed": missed}
+
+
+def run_reverse_round(cards, answers):
+    if len(cards) != len(answers):
+        raise ValueError("one answer per card is required")
+    missed = [
+        card
+        for index, card in enumerate(cards)
+        if not reverse_check(cards, index, answers[index])
     ]
     return {"correct": len(cards) - len(missed), "total": len(cards), "missed": missed}
 

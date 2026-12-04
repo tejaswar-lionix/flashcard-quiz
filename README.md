@@ -19,6 +19,7 @@ python3 -c "from quiz import *; export_csv(import_csv('deck.csv'), 'copy.csv')"
 - Case-insensitive answer checking
 - Deterministic shuffling with shuffle_cards(cards, seed=...)
 - Rounds with run_round(cards, answers) and retry_queue(cards, answers)
+- Reverse rounds with reverse_check(cards, index, answer) and run_reverse_round(cards, answers)
 - CSV deck import and export with import_csv(path) and export_csv(cards, path)
 
 ## Tests
